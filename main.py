@@ -13,10 +13,20 @@ ENTRY = (
 
 
 def check_entry(entry):
-    """Verify every stated rule before writing the entry out."""
+    """Verify every stated rule before writing the entry out.
+
+    Judge criteria: one manager-sayable line, ridiculous yet believable,
+    with a fresh twist rather than a generic traffic/alarm excuse.
+    """
+    MIN_WORDS, MAX_WORDS = 8, 30
+    REQUIRED_TOKENS = ("late", "apologize", "toddler", "shoe", "sticker", "toast")
     assert "\n" not in entry.strip(), "entry must be a single line"
     words = entry.split()
-    assert 8 <= len(words) <= 30, f"one punchy line expected, got {len(words)} words"
+    assert MIN_WORDS <= len(words) <= MAX_WORDS, (
+        f"one punchy line expected, got {len(words)} words"
+    )
+    for token in REQUIRED_TOKENS:
+        assert token in entry.lower(), f"missing required token: {token}"
     lowered = entry.lower()
     assert "late" in lowered, "excuse must be for being late"
     assert "apologize" in lowered, "must stay sayable to a manager"
